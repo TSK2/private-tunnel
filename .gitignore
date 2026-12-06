@@ -1,0 +1,23 @@
+# 비밀 정보 — 절대 커밋 금지
+.env
+.env.test
+*.key
+*.pem
+certs/
+*.conf.local
+export/
+
+# 개인 작업 노트 (공개 저장소에는 올리지 않음)
+정리.md
+
+# 기타
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+
+# 기기별 VPN 설정(개인키 포함)
+clients/
+
+# 블로그 초안 (티스토리에 따로 게시)
+blog/

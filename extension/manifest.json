@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Proxy Switch (개인용)",
+  "version": "0.1.0",
+  "description": "개인 HTTPS 프록시 서버(VPS·라즈베리파이)로 크롬 트래픽을 보내는 확장 프로그램",
+  "permissions": ["proxy", "storage", "webRequest", "webRequestAuthProvider", "privacy", "activeTab"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": { "default_popup": "ui/popup.html", "default_title": "Proxy Switch" },
+  "options_page": "ui/options.html",
+  "minimum_chrome_version": "120"
+}

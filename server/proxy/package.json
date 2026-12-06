@@ -1,0 +1,13 @@
+{
+  "name": "proxy-node",
+  "version": "0.1.0",
+  "description": "HTTPS 포워드 프록시 서버 (VPS / 라즈베리파이 공용)",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=20.6" },
+  "scripts": {
+    "start": "node --env-file=.env src/index.js",
+    "dev": "node --env-file=.env.test --watch src/index.js",
+    "test": "bash scripts/test.sh"
+  }
+}
