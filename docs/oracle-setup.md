@@ -12,7 +12,7 @@
 ## 2. 인스턴스 생성
 - Image: **Ubuntu 24.04** (A1이면 aarch64 이미지)
 - Shape: `VM.Standard.A1.Flex` (1 OCPU / 6GB면 VPN 용도로 충분) — "Out of capacity"면 `VM.Standard.E2.1.Micro`
-  - 인기 리전(도쿄 등)은 무료 계정에서 A1이 자주 "Out of capacity" → 실제로 Micro로 시작함
+  - 인기 리전은 무료 계정에서 A1이 자주 "Out of capacity" → Micro로 먼저 시작해도 됨
   - Micro 실측: 서버 다운로드 약 30~50Mbps (콘솔 표기 0.48Gbps는 최대치)
 - 부트 볼륨: 기본 47GB (남은 무료 디스크 안에서)
 - SSH 키: 새로 만들고 개인키는 안전한 곳에 보관

@@ -1,7 +1,7 @@
 # Private Tunnel
 
-오라클 클라우드 무료 서버에 올리는 **개인용 WireGuard VPN** 과 관리 도구.
-브라우저 전용 **크롬 프록시 확장** 도 함께 들어 있다.
+오라클 클라우드 무료 서버에 올리는 **개인용 WireGuard VPN** 과 기기 관리 도구(`vpnctl`).
+서버 → DNS 구간도 DNS-over-TLS로 암호화한다. 크롬 프록시 확장은 부가 기능이다.
 
 ## Architecture
 
@@ -9,13 +9,13 @@
 flowchart LR
     subgraph C["📱 클라이언트"]
         A["iPhone · iPad · Mac<br/>WireGuard 앱"]
-        B["Chrome<br/>Proxy 확장"]
+        B["Chrome<br/>Proxy 확장 (선택)"]
     end
 
     subgraph S["☁️ Oracle Cloud 서버 (Ubuntu)"]
         WG["WireGuard<br/>(vpnctl로 관리)"]
         DNS["암호화 DNS<br/>systemd-resolved"]
-        PX["HTTPS 프록시<br/>Node.js"]
+        PX["HTTPS 프록시 (선택)<br/>Node.js"]
         WG --> DNS
     end
 
@@ -32,15 +32,15 @@ flowchart LR
 ```
 
 - **VPN 경로**: 기기 → WireGuard 터널 → 서버에서 NAT → 인터넷. DNS 질의는 서버가 받아 DNS-over-TLS로만 전송
-- **프록시 경로**: 크롬만 HTTPS 프록시를 거쳐 나감 (선택 사항)
+- **프록시 경로 (선택)**: 크롬만 HTTPS 프록시를 거쳐 나감
 
 ## 구성
 
 | 폴더 | 설명 | 기술 |
 |---|---|---|
 | [`server/vpn`](server/vpn) | WireGuard 서버 설치·기기 관리 CLI (`vpnctl`), 암호화 DNS | Python 3 (표준 라이브러리) |
-| [`server/proxy`](server/proxy) | 인증이 있는 HTTPS 포워드 프록시 | Node.js |
-| [`extension`](extension) | 크롬 프록시 전환 확장 (사이트별 분기, 예비 서버, 킬스위치) | Chrome MV3 |
+| [`server/proxy`](server/proxy) | (선택) 크롬 확장용 HTTPS 프록시 | Node.js |
+| [`extension`](extension) | (선택) 크롬 프록시 전환 확장 | Chrome MV3 |
 | [`docs`](docs) | 오라클 무료 서버 설정 가이드 | |
 
 ## 빠른 시작
