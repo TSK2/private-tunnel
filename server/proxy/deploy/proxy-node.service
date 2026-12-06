@@ -1,0 +1,26 @@
+# Docker 없이 systemd 로 직접 실행할 때 (VPS / 라즈베리파이 공통)
+# 설치: sudo cp deploy/proxy-node.service /etc/systemd/system/
+#       sudo systemctl daemon-reload && sudo systemctl enable --now proxy-node
+[Unit]
+Description=HTTPS forward proxy (proxy-node)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=proxy
+WorkingDirectory=/opt/proxy-node
+ExecStart=/usr/bin/node --env-file=/opt/proxy-node/.env src/index.js
+Restart=on-failure
+RestartSec=3
+# 443 포트를 root 없이 열기
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+# 보안 강화
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadOnlyPaths=/etc/letsencrypt
+
+[Install]
+WantedBy=multi-user.target

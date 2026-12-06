@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { width: 300px; padding: 14px; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    #status { margin: 4px 0 8px; }
+    footer { display: flex; justify-content: space-between; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Proxy Switch</h1>
+    <label class="switch"><input type="checkbox" id="enabled"><span></span></label>
+  </header>
+  <div id="status" class="muted">-</div>
+  <div id="error" class="err"></div>
+
+  <label for="server">서버</label>
+  <select id="server"></select>
+
+  <label for="mode">모드</label>
+  <select id="mode">
+    <option value="all">전체 사이트 프록시</option>
+    <option value="sites">지정한 사이트만 프록시</option>
+  </select>
+
+  <div id="siteBox" style="margin-top:10px">
+    <button id="toggleSite" style="width:100%"></button>
+  </div>
+
+  <footer>
+    <button id="checkIp">현재 IP 확인</button>
+    <button id="openOptions">설정</button>
+  </footer>
+  <div id="ip" class="muted" style="margin-top:8px"></div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+services:
+  proxy:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "443:443"
+    # 443 같은 1024 미만 포트를 non-root 로 열기 위해 필요
+    cap_add: [NET_BIND_SERVICE]
+    sysctls:
+      net.ipv4.ip_unprivileged_port_start: "0"
+    volumes:
+      # Let's Encrypt 인증서 (읽기 전용)
+      - /etc/letsencrypt:/etc/letsencrypt:ro

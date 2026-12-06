@@ -1,0 +1,35 @@
+:root {
+  --bg: #ffffff; --fg: #1f2328; --muted: #6e7781; --line: #d0d7de;
+  --card: #f6f8fa; --accent: #2e7d32; --danger: #c62828; --radius: 8px;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #1e1f22; --fg: #e6e6e6; --muted: #9aa0a6; --line: #3a3d42; --card: #2a2c30; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 13px/1.5 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif; background: var(--bg); color: var(--fg); }
+h1 { font-size: 15px; margin: 0; }
+h2 { font-size: 14px; margin: 24px 0 8px; }
+label { display: block; color: var(--muted); font-size: 12px; margin: 10px 0 4px; }
+input, select, textarea, button { font: inherit; color: inherit; }
+input[type=text], input[type=number], input[type=password], select, textarea {
+  width: 100%; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg);
+}
+textarea { min-height: 90px; font-family: ui-monospace, Menlo, monospace; font-size: 12px; }
+button { padding: 6px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); cursor: pointer; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.danger { color: var(--danger); }
+.row { display: flex; gap: 8px; align-items: center; }
+.row > * { flex: 1; }
+.muted { color: var(--muted); font-size: 12px; }
+.err { color: var(--danger); font-size: 12px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; }
+.check { display: flex; gap: 6px; align-items: center; color: var(--fg); font-size: 13px; margin: 6px 0; }
+
+/* 토글 스위치 */
+.switch { position: relative; width: 44px; height: 24px; flex: none; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.switch span { position: absolute; inset: 0; background: var(--line); border-radius: 24px; transition: .2s; cursor: pointer; }
+.switch span::before { content: ""; position: absolute; width: 18px; height: 18px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: .2s; }
+.switch input:checked + span { background: var(--accent); }
+.switch input:checked + span::before { transform: translateX(20px); }
