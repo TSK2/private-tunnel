@@ -4,7 +4,7 @@
 /**
  * @typedef {Object} ProxyServer
  * @property {string} id
- * @property {string} name       표시 이름 (예: "도쿄 VPS", "집 라즈베리파이")
+ * @property {string} name       표시 이름 (예: "해외 VPS", "라즈베리파이")
  * @property {'vps'|'raspberrypi'|'other'} kind  서버 종류 (표시·분류용)
  * @property {'HTTPS'|'PROXY'|'SOCKS5'} scheme  PAC 스킴. 운영은 HTTPS 권장 (PROXY=평문 HTTP, 테스트용)
  * @property {string} host

@@ -24,7 +24,7 @@ function parseUsers(v) {
 
 export function loadConfig(env = process.env) {
   const cfg = {
-    // 서버 이름(로그/헬스체크에 표시). 예: "vps-tokyo", "raspberrypi-home"
+    // 서버 이름(로그/헬스체크에 표시). 예: "vps-1", "raspberrypi"
     nodeName: env.NODE_NAME || 'proxy-node',
     host: env.HOST || '0.0.0.0',
     port: Number(env.PORT || 8443),
